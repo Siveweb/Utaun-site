@@ -437,7 +437,7 @@
 
         function changeLanguage(lang) {
             const targetLang = translations[lang] ? lang : 'ja';
-            const t = translations[targetLang];
+            const t = Object.assign({}, enBase, translations[targetLang]);
             document.querySelectorAll('[data-i18n]').forEach(el => {
                 const key = el.getAttribute('data-i18n');
                 if (t && t[key]) {
